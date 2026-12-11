@@ -109,7 +109,7 @@ export default function About() {
             className={styles.usawLogo}
           />
           <span className={styles.tileLabel}>USAW Certified Coach</span>
-          <span className={styles.stat}>19</span>
+          <span className={styles.stat}>20</span>
           <p className={styles.tileText}>
             Years coaching recreational and competitive lifters — including
             athletes on the Norwegian national weightlifting team.
