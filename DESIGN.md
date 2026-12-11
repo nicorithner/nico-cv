@@ -57,7 +57,7 @@ Two coherent palettes built around the brand blue. The light-mode background car
 
 ## Components likely worth keeping (re-skinned)
 
-- `TextGenerateEffect` for the name — fine as a one-time reveal, just restyle.
+- `TypewriterText` for the name — CSS-only letter-by-letter typewriter reveal with a blinking cursor.
 - `MagicButton` — simplify to a clean cut-corner CTA (see Shape language above), drop the glow. **Done** — ported to `MagicButton.module.scss`, glow removed, single top-right chamfered corner added.
 
 ~~Globe (`cobe`) in About~~ — removed entirely (done, see Cleanup Plan).
@@ -162,6 +162,6 @@ Reasoning: lock the decisions everything else inherits from before touching comp
 6. **Remove Tailwind entirely** — **Done**:
    - [x] Uninstall `tailwindcss`, `@tailwindcss/postcss`, `tailwindcss-animate`, `mini-svg-data-uri`, `tailwind-merge`.
    - [x] Delete `tailwind.config.ts` and the Tailwind PostCSS config.
-   - [x] Simplify or remove `cn()` in `lib/utils.ts` (deleted — `TextGenerateEffect` now combines classes via template literal).
+   - [x] Simplify or remove `cn()` in `lib/utils.ts` (deleted — components combine classes via template literals).
    - [x] Grep for any leftover Tailwind classNames that slipped through the section-by-section pass.
 

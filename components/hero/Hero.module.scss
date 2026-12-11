@@ -2,6 +2,9 @@
 
 .hero {
   position: relative;
+  // The hex grid is wider than the viewport on mobile; clip sideways only so
+  // it can still extend below the hero on desktop.
+  overflow-x: clip;
   padding-top: var(--space-10);
   padding-bottom: var(--space-5);
 
@@ -29,8 +32,10 @@
 }
 
 .headshot {
-  width: 100%;
-  height: 20rem;
+  // Square box matches the 1:1 source, so nothing (e.g. the forehead) is cropped
+  width: min(100%, 20rem);
+  height: auto;
+  aspect-ratio: 1;
   object-fit: cover;
   margin-top: var(--space-4);
   clip-path: polygon(
