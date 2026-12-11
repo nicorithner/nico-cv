@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import styles from "./HexGrid.module.scss";
 
 // ── Correct honeycomb geometry for pointy-top hexes ────────────────────────
@@ -59,18 +60,69 @@ const GRID_CELLS: [number, number][] = [
   [13, 1],
 ];
 
+// ── Brand-colour accent cells ──────────────────────────────────────────────
+// Grid cells outlined in the brand colour. They sit exactly on the honeycomb
+// so they never overlap it at an offset. [row, pos]
+const BRAND_CELLS: [number, number][] = [
+  [0, 6],    // top of cluster
+  [1, 7],    // top-right
+  [10, 3],   // About zone, between cluster and left
+  [12, 2],   // About zone, drifting left
+];
+
 // ── Floating brand-colour hexes ────────────────────────────────────────────
-// Off-grid positions — they appear to drift away from the main cluster.
+// Off-grid positions clear of the honeycomb — they appear to drift away from
+// the main cluster. Keep them clear: overlapping the grid forms stray shapes.
 // [cx, cy, r]
 const FLOATING_HEXES: [number, number, number][] = [
-  [1188,   88, 42],   // drifting above cluster, top-right
-  [1088,   72, 35],   // floating near top, now fully below nav
   [652,   222, 38],   // floating left of cluster
   [564,   408, 30],   // further left, isolated
-  [795,   835, 35],   // About zone, between cluster and left
-  [672,   948, 28],   // About zone, drifting left
   [452,  1058, 22],   // deep About zone, far left
 ];
+
+// ── Twinkling "stars" ──────────────────────────────────────────────────────
+// A seeded PRNG keeps the "random" pattern identical on server and client
+// (no hydration mismatch) while still looking irregular.
+function mulberry32(seed: number) {
+  return () => {
+    seed |= 0;
+    seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+// A duplicate of the honeycomb sits on top, fully transparent. Each cell gets
+// its own random cycle and fades in briefly, so the "stars" always land
+// exactly on the grid below.
+// Cells touched by a floating hex are skipped: lighting them would reveal
+// the overlap and form stray shapes (circumradius sum = conservative test).
+function touchesFloatingHex(row: number, pos: number): boolean {
+  const [x, y] = rowCenter(row, pos);
+  return FLOATING_HEXES.some(
+    ([fx, fy, r]) => Math.hypot(x - fx, y - fy) < R + r,
+  );
+}
+
+function isBrandCell(row: number, pos: number): boolean {
+  return BRAND_CELLS.some(([r, p]) => r === row && p === pos);
+}
+
+const TWINKLES = (() => {
+  const rand = mulberry32(20261211);
+  return GRID_CELLS.filter(
+    ([row, pos]) => !touchesFloatingHex(row, pos) && !isBrandCell(row, pos),
+  ).map(([row, pos]) => {
+    const duration = 8 + rand() * 12;
+    return {
+      points: gridPoints(row, pos),
+      duration: +duration.toFixed(2),
+      // Negative delay starts each cell mid-cycle, so twinkling begins on load.
+      delay: -+(rand() * duration).toFixed(2),
+    };
+  });
+})();
 
 export default function HexGrid() {
   return (
@@ -88,10 +140,30 @@ export default function HexGrid() {
         ))}
       </g>
 
-      {/* Floating brand hexes — off-grid, slightly more prominent */}
+      {/* Brand hexes — grid-aligned accents plus off-grid floaters */}
       <g stroke="var(--color-brand)" strokeWidth="1.5" opacity="0.30">
+        {BRAND_CELLS.map(([row, pos]) => (
+          <polygon key={`cell-${row}-${pos}`} points={gridPoints(row, pos)} />
+        ))}
         {FLOATING_HEXES.map(([cx, cy, r], i) => (
-          <polygon key={i} points={hexPoints(cx, cy, r)} />
+          <polygon key={`float-${i}`} points={hexPoints(cx, cy, r)} />
+        ))}
+      </g>
+
+      {/* Twinkle layer — transparent duplicate of the honeycomb */}
+      <g stroke="var(--color-brand)" strokeWidth="1.5">
+        {TWINKLES.map(({ points, delay, duration }, i) => (
+          <polygon
+            key={i}
+            points={points}
+            className={styles.twinkle}
+            style={
+              {
+                "--twinkle-delay": `${delay}s`,
+                "--twinkle-duration": `${duration}s`,
+              } as CSSProperties
+            }
+          />
         ))}
       </g>
     </svg>
