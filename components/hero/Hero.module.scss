@@ -2,6 +2,9 @@
 
 .hero {
   position: relative;
+  // The hex grid is wider than the viewport on mobile; clip sideways only so
+  // it can still extend below the hero on desktop.
+  overflow-x: clip;
   padding-top: var(--space-10);
   padding-bottom: var(--space-5);
 

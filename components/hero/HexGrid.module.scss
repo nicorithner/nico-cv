@@ -1,17 +1,21 @@
 @use "breakpoints" as *;
 
 .hexGrid {
-  display: none;
+  position: absolute;
+  top: 0;
+  right: 0;
+  // Mobile: the honeycomb occupies roughly the right 720 of the 1280-unit
+  // viewBox, so scale the SVG up and pin it right to fill the screen width.
+  width: calc(100% * 1280 / 720);
+  height: auto;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.7;
 
   @include respond-to(lg) {
-    display: block;
-    position: absolute;
-    top: 0;
     left: 0;
     width: 100%;
-    height: auto;          // scales proportionally — naturally extends below the hero
-    pointer-events: none;
-    z-index: 0;
+    opacity: 1;
     // Fade the left edge so the text area stays clean
     mask-image: linear-gradient(
       to right,
