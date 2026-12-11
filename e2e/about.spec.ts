@@ -23,12 +23,12 @@ test.describe("About section", () => {
     await expect(bio).toContainText("Volunteer");
   });
 
-  test("USAW tile shows certification label and 19-year stat", async ({
+  test("USAW tile shows certification label and 20-year stat", async ({
     page,
   }) => {
     const usaw = page.getByTestId("about-usaw");
     await expect(usaw).toContainText("USAW Certified Coach");
-    await expect(usaw).toContainText("19");
+    await expect(usaw).toContainText("20");
     await expect(usaw).toContainText("Norwegian national");
     await expect(usaw.getByRole("img", { name: "USA Weightlifting" })).toBeVisible();
   });
