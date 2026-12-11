@@ -78,6 +78,15 @@ export default function ExperienceCarousel() {
                   sizes="(max-width: 768px) 100vw, 60vw"
                 />
               )}
+              {pos === 0 && entry.url && (
+                <a
+                  href={entry.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.cardLink}
+                  aria-label={`Visit ${entry.company} website (opens in a new tab)`}
+                />
+              )}
             </motion.div>
           );
         })}
@@ -123,7 +132,18 @@ export default function ExperienceCarousel() {
         >
           <div className={styles.panelHeader}>
             <div className={styles.headerTop}>
-              <span className={styles.company}>{job.company}</span>
+              {job.url ? (
+                <a
+                  href={job.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`${styles.company} ${styles.companyLink}`}
+                >
+                  {job.company}
+                </a>
+              ) : (
+                <span className={styles.company}>{job.company}</span>
+              )}
               {job.partTime && (
                 <span className={styles.badge}>Part-time</span>
               )}

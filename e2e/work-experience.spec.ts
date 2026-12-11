@@ -15,7 +15,7 @@ test.describe("Work Experience section", () => {
     const section = page.getByTestId("experience-section");
     await expect(section).toBeVisible();
     await expect(section.getByRole("heading", { level: 2 })).toContainText(
-      "Experience"
+      "Experience",
     );
   });
 
@@ -27,6 +27,23 @@ test.describe("Work Experience section", () => {
     await expect(section).toContainText(JOBS[1]);
     await next.click();
     await expect(section).toContainText(JOBS[2]);
+  });
+
+  test("active logo card links to the company site and follows navigation", async ({
+    page,
+  }) => {
+    const section = page.getByTestId("experience-section");
+    const cardLink = section.getByRole("link", { name: /Visit .* website/ });
+    await expect(cardLink).toHaveCount(1);
+    await expect(cardLink).toHaveAttribute("href", "https://fyrkode.com/");
+    await expect(cardLink).toHaveAttribute("target", "_blank");
+    await expect(cardLink).toHaveAttribute("rel", "noopener noreferrer");
+    await expect(
+      section.getByRole("link", { name: JOBS[0], exact: true }),
+    ).toHaveAttribute("href", "https://fyrkode.com/");
+
+    await page.getByRole("button", { name: "Next job" }).click();
+    await expect(cardLink).toHaveAttribute("href", "https://www.boozallen.com/");
   });
 
   test("shows the education subheading and Turing School entry", async ({
@@ -51,7 +68,7 @@ test.describe("Work Experience section", () => {
       .getByRole("link", { name: /Nico Rithner's Resume/i });
     await expect(link).toHaveAttribute(
       "href",
-      "https://drive.google.com/file/d/1iPixGsLv2gI243FcHbFkPHR6r6_6wzhq/view?usp=sharing"
+      "https://drive.google.com/file/d/1iPixGsLv2gI243FcHbFkPHR6r6_6wzhq/view?usp=sharing",
     );
     await expect(link).toHaveAttribute("target", "_blank");
     await expect(link).toHaveAttribute("rel", "noopener noreferrer");

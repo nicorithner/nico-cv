@@ -30,6 +30,18 @@
   cursor: pointer;
 }
 
+.cardLink {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: -4px;
+  }
+}
+
 .img {
   object-fit: contain;
   object-position: center center;
@@ -196,4 +208,16 @@
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
   color: var(--color-brand);
+}
+
+.companyLink {
+  color: inherit;
+  text-decoration: none;
+  transition: color 150ms ease;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--color-brand);
+    text-decoration: underline;
+  }
 }
