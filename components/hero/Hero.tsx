@@ -1,4 +1,4 @@
-import { TextGenerateEffect } from "../ui/TextGenerateEffect";
+import { TypewriterText } from "../ui/TypewriterText";
 import MagicButton from "../buttons/MagicButton";
 import { FaLocationArrow } from "react-icons/fa";
 import Image from "next/image";
@@ -19,7 +19,7 @@ const Hero = () => {
           loading="eager"
         />
         <div className={styles.content}>
-          <TextGenerateEffect
+          <TypewriterText
             className={styles.nameSize}
             words="NICO RITHNER"
           />

@@ -1,0 +1,89 @@
+.wrapper {
+  font-weight: var(--font-weight-bold);
+}
+
+.inner {
+  margin: var(--space-4) 0;
+}
+
+.words {
+  color: var(--color-foreground);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-wide);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.word {
+  color: var(--color-foreground);
+}
+
+.wordBrand {
+  color: var(--color-brand);
+}
+
+// Each letter snaps visible at its own delay (zero duration = instant "type")
+.char {
+  position: relative;
+  opacity: 0;
+  animation: type-in 0s linear var(--delay) forwards;
+
+  // Cursor sits right after the most recently typed letter
+  &::after {
+    content: "";
+    position: absolute;
+    left: 100%;
+    top: 12%;
+    width: 0.06em;
+    height: 76%;
+    background-color: var(--color-brand);
+    opacity: 0;
+    animation: cursor-on var(--step) steps(1, end) var(--delay);
+  }
+}
+
+// Last letter keeps a blinking cursor once typing finishes
+.last::after {
+  animation: cursor-blink 1s steps(1, end) var(--delay) infinite;
+}
+
+@keyframes type-in {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes cursor-on {
+  0%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes cursor-blink {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .char {
+    opacity: 1;
+    animation: none;
+
+    &::after {
+      animation: none;
+    }
+  }
+}

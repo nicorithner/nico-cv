@@ -17,7 +17,7 @@ test.describe("Hero section", () => {
 
   test("shows the full name after animation", async ({ page }) => {
     const hero = page.getByTestId("hero");
-    // TextGenerateEffect animates spans from opacity 0 → 1 over ~2.2 s
+    // TypewriterText reveals letters one by one over ~1.6 s
     await expect(hero).toContainText("NICO", { timeout: 6000 });
     await expect(hero).toContainText("RITHNER", { timeout: 6000 });
   });
