@@ -29,8 +29,10 @@
 }
 
 .headshot {
-  width: 100%;
-  height: 20rem;
+  // Square box matches the 1:1 source, so nothing (e.g. the forehead) is cropped
+  width: min(100%, 20rem);
+  height: auto;
+  aspect-ratio: 1;
   object-fit: cover;
   margin-top: var(--space-4);
   clip-path: polygon(
